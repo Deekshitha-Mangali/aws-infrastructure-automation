@@ -123,6 +123,9 @@ Resources:
 
   WebServer:
     Type: AWS::EC2::Instance
+    DependsOn:
+      - PublicRoute
+      - PublicSubnet1Association
     Properties:
       ImageId: '{{resolve:ssm:/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64}}'
       InstanceType: t3.micro
@@ -187,7 +190,6 @@ Resources:
   ProjectDatabase:
     Type: AWS::RDS::DBInstance
     Properties:
-      DBInstanceIdentifier: project-mysql-database
       Engine: mysql
       DBInstanceClass: db.t3.micro
       AllocatedStorage: '20'
