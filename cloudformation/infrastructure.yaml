@@ -190,6 +190,8 @@ Resources:
       DBName: projectdb
       MasterUsername: dbadmin
       ManageMasterUserPassword: true
+      MasterUserSecret:
+        KmsKeyId: alias/aws/secretsmanager
       DBSubnetGroupName: !Ref DatabaseSubnetGroup
       VPCSecurityGroups:
         - !GetAtt DatabaseSecurityGroup.GroupId
