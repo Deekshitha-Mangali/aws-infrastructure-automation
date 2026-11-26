@@ -5,14 +5,6 @@ Description: >
   AWS Infrastructure Automation Project
   using CloudFormation, EC2, RDS and S3.
 
-Parameters:
-
-  DBPassword:
-    Type: String
-    NoEcho: true
-    MinLength: 8
-    MaxLength: 41
-    Description: Enter a MySQL database password.
 
 Resources:
 
@@ -197,7 +189,7 @@ Resources:
       StorageEncrypted: true
       DBName: projectdb
       MasterUsername: dbadmin
-      MasterUserPassword: !Ref DBPassword
+      ManageMasterUserPassword: true
       DBSubnetGroupName: !Ref DatabaseSubnetGroup
       VPCSecurityGroups:
         - !GetAtt DatabaseSecurityGroup.GroupId
